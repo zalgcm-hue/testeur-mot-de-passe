@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main class="carte">
+        <h1>Ton mot de passe n'est peut-etre pas solide</h1>
+        <p class="intro">Entre ton mot de passe ci-dessous pour le tester :</p>
+        
+        <label for="zoneMdp">Mot de passe </label>
+        <div class="zone">
+            <input type="text" id="zoneMdp" name="zoneMdp" placeholder="Entre ton mot de passe">
+            <button type="button" id="boutonAfficher">Afficher</button>
+        </div>
+
+        <div class="jauge-fond">
+            <div id="jauge" class="jauge"></div>
+        </div>
+        <p id="niveau" class="niveau">Aucun mot de passe entré</p>
+
+        <p id="conseil" class="conseil">Conseil : un mot de passe solide doit contenir au moins 8 caractères, 1 lettre en Majuscule et 1 symbole.</p>
+
+        <h2>les 5 critères de solidité</h2>
+        <ol class="criteres">
+            <li>Au moins 8 caractères</li>
+            <li>Au moins 1 lettre en Majuscule</li>
+            <li>Au moins 1 lettre en Minuscule</li>
+            <li>Au moins 1 chiffre</li>
+            <li>Au moins 1 symbole</li>
+        </ol>
+    </main>
+
+    <script src="script.js"></script>
+
+    
+</body>
+</html>
