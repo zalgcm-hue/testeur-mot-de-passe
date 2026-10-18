@@ -36,7 +36,6 @@ body {
     max-width: 500px;
     padding: 2rem;
     background-color: var(--carte);
-    border:2px; solid var(--bordure);
     border-radius: 1rem;
 
 }
@@ -87,7 +86,7 @@ input{
 } */
 
 button{
-    position absolute;
+    position: absolute;
     right: 10px;
     top: 50%;
     transform: translateY(-50%);

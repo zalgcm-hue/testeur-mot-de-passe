@@ -33,3 +33,73 @@ conseil: "Ajoute un chiffre."
 b    }
 ];
 
+//  Etape 2 : Définir les mots de passes courants. const mots_courants
+const mots_courants = [
+"azerty", "123456", "password", "qwerty", "abc123", "letmein", "monmotdepasse", "admin", "welcome", "iloveyou", "lyon", "marseille",
+"paris", "toulouse", "bordeaux", "montpellier", "nice", "lille", "strasbourg", "nantes", "rennes",
+"coffeeenjoyer", "footballfan", "basketballlover", "socceraddict", "tennisenthusiast", "golfplayer", "swimmingchampion", "runningjunkie", "cyclingfanatic", "hikingadventurer", "travellover", "musicfanatic", "movielover", "bookworm", "gamingenthusiast", "photographylover", "artappreciator", "foodie", "fashionista", "techgeek", "fitnessfreak",
+];
+
+function estCourant(mdp) {
+    const minuscule = mdp.toLowerCase();
+    return mots_courants.some((mot) => minuscule.includes(mot));
+}
+
+// Etape 3 : Préciser le nb de regles/criteres validé(e)s de 0 a 5.
+
+const NIVEAUX = [
+    { texte: "Aucun mot de passe", largeur: 0,   couleur: "var(--bordure)" },
+    { texte: "Très faible",        largeur: 20,  couleur: "var(--rouge)" },
+    { texte: "Faible",             largeur: 40,  couleur: "var(--orange)" },
+    { texte: "Moyen",              largeur: 60,  couleur: "var(--jaune)" },
+    { texte: "Solide",             largeur: 80,  couleur: "var(--bleu)" },
+    { texte: "Très solide",        largeur: 100, couleur: "var(--vert)" }
+];
+
+// Etape 4 : Fonctions principales
+
+function mettreAJour() {
+    const mdp = champMdp.value;
+ 
+    // champ vide
+    if (mdp.length === 0) {
+        afficherNiveau(NIVEAUX[0]);
+        conseilTexte.textContent = "";
+        regles.forEach((r) => marquerRegle(r.element, false));
+        return;
+    }
+ 
+    // On teste chaque règle et on garde les conseils des criteres non validés
+    let score = 0;
+    const conseils = [];
+ 
+    regles.forEach((regle) => {
+        const valide = regle.test(mdp);
+        marquerRegle(regle.element, valide);
+        if (valide) {
+            score++;
+        } else {
+            conseils.push(regle.conseil);
+        }
+    });
+ 
+    // Un mot de passe courant = faible meme si les 5 critères sont ok
+    if (estCourant(mdp)) {
+        afficherNiveau(NIVEAUX[1]);
+        conseilTexte.textContent = "Ce mot de passe contient un mot très courant : les pirates l'essaient en premier. Change-le.";
+        return;
+    }
+ 
+    // Un mot de passe trop court ne dépasse jamais le niveau faible
+    if (mdp.length < 8 && score > 2) {
+        score = 2;
+    }
+ 
+    // Il faut au moins 1 caractere 
+    afficherNiveau(NIVEAUX[Math.max(score, 1)]);
+ 
+    // On affiche seulement le premier conseil 
+    conseilTexte.textContent = conseils.length > 0
+        ? conseils[0]
+        : "Bien joué ! Pense aussi à utiliser un mot de passe différent par site.";
+}
