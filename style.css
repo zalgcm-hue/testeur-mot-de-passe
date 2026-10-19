@@ -27,7 +27,7 @@ body {
     background-color: var(--fond);
     color: var(--texte);
     font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    line-height: 2.5;
+    line-height: 1.5;
 
 }
 
@@ -47,7 +47,7 @@ h1{
 }
 
 h2{
-    margin: 25px;
+    margin: 24px 0 8px;
     font-size: 1.5rem;
 
 }
@@ -65,14 +65,14 @@ label{
     font-size: 1rem;
 }
 
-.zoneMdp{
+.zone{
     position: relative;
     margin-bottom: 15px;
 }
 
 input{
     width: 100%;
-    padding: 0.5rem;
+    padding: 0.5rem 5.5rem 0.5rem 0.5rem;
     border: 1px solid var(--bordure);
     border-radius: 10px;
     font-size: 1rem;
@@ -80,10 +80,10 @@ input{
     color: var(--texte);
 }
 
-/* input:focus{
+input:focus{
     outline: none;
     border-color: var(--accent);
-} */
+}
 
 button{
     position: absolute;
@@ -97,11 +97,11 @@ button{
     color: var(--accent);
     font-size: 1rem;
     font-weight: bold;
-    /* cursor: pointer; */
+    cursor: pointer;
 }
 
 button:hover{
-    color: var(--fond);
+    background: var(--fond);
 }
 
 button:focus-visible {
@@ -134,26 +134,27 @@ button:focus-visible {
     color: var(--texte-doux);
 }
 
-.criteres{
+.critere{
     margin: 0;
     padding: 0;
     list-style: none;
     font-size: 0.9rem;
 }
 
-.criteres li{
+.critere li{
     display:flex;
     gap:10px;
 }
 
-/* .criteres li.ok{
+.critere li.ok{
     color: var(--vert);
     font-weight: bold;
-} */
+}
 
 .icone{
-    width: 1rem;
-    text-align: bold;
+    /* width: 1rem;
+    text-align: bold; */
+    width: 4rem;
 }
 
 

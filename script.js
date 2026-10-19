@@ -10,7 +10,7 @@ const conseilTexte = document.getElementById("conseil");
 const regles = [
     {element: document.getElementById("regle-longueur"),
     test: (mdp) => mdp.length >= 8,
-    conseil: "Allonge ton mot de passe : 8 caractères minimum (12 ou plus, c'est mieux)."
+    conseil: "Allonge ton mot de passe : 8 caractères minimum (12 ou plus c'est le top!)."
     },
 
 {element: document.getElementById("critere-minuscule"),
@@ -27,16 +27,17 @@ conseil: "Ajoute une lettre minuscule."
 test: (mdp) => /[0-9]/.test(mdp),
 conseil: "Ajoute un chiffre."
 },
+{element: document.getElementById("critere-special"),
+        test: (mdp) => /[^A-Za-z0-9]/.test(mdp),
+        conseil: "Ajoute un caractère spécial (! @ # $ ...)."
+    }
 
-    {element: document.getElementById("critere-special"),
-    test: (mdp) => /[^A-Za-z0-9]/.test(mdp),
-b    }
+
 ];
 
-//  Etape 2 : Définir les mots de passes courants. const mots_courants
+//  Etape 2 : Définir les mots de passes courants. const mots_courants (change les mots de moins de 5 comme lyon et nice) les mots sont generes par copilote 
 const mots_courants = [
-"azerty", "123456", "password", "qwerty", "abc123", "letmein", "monmotdepasse", "admin", "welcome", "iloveyou", "lyon", "marseille",
-"paris", "toulouse", "bordeaux", "montpellier", "nice", "lille", "strasbourg", "nantes", "rennes",
+"azerty", "123456", "password", "qwerty", "abc123", "letmein", "monmotdepasse", "admin", "welcome","marseille", "toulouse", "bordeaux", "montpellier", "strasbourg", "nantes", "rennes",
 "coffeeenjoyer", "footballfan", "basketballlover", "socceraddict", "tennisenthusiast", "golfplayer", "swimmingchampion", "runningjunkie", "cyclingfanatic", "hikingadventurer", "travellover", "musicfanatic", "movielover", "bookworm", "gamingenthusiast", "photographylover", "artappreciator", "foodie", "fashionista", "techgeek", "fitnessfreak",
 ];
 
@@ -59,7 +60,7 @@ const NIVEAUX = [
 // Etape 4 : Fonctions principales
 
 function mettreAJour() {
-    const mdp = champMdp.value;
+    const mdp = zoneMdp.value;
  
     // champ vide
     if (mdp.length === 0) {
@@ -86,7 +87,7 @@ function mettreAJour() {
     // Un mot de passe courant = faible meme si les 5 critères sont ok
     if (estCourant(mdp)) {
         afficherNiveau(NIVEAUX[1]);
-        conseilTexte.textContent = "Ce mot de passe contient un mot très courant : les pirates l'essaient en premier. Change-le.";
+        conseilTexte.textContent = "Ce mot de passe contient un mot très courant : les pirates l'essaient en premier. Change-le !";
         return;
     }
  
@@ -103,3 +104,26 @@ function mettreAJour() {
         ? conseils[0]
         : "Bien joué ! Pense aussi à utiliser un mot de passe différent par site.";
 }
+
+// Etape 5 : Les petites fonctions d'affichage 
+function afficherNiveau(niveau) {
+    jauge.style.width = niveau.largeur + "%";
+    jauge.style.background = niveau.couleur;
+    niveauTexte.textContent = niveau.texte;
+}
+ 
+function marquerRegle(element, valide) {
+    element.classList.toggle("ok", valide);
+    element.querySelector(".icone").textContent = valide ? "YES ))" : "NO ((";                                                                                                                                                                                                                                            
+}
+
+// Etape 6 : Le mot de passe peut etre masquer/afficher 
+boutonAfficher.addEventListener("click", () => {
+    const estCache = zoneMdp.type === "password";
+    zoneMdp.type = estCache ? "text" : "password";
+    boutonAfficher.textContent = estCache ? "Masquer" : "Afficher";
+});
+
+// Et en fin l'etape 7 addeventlistener pour le demarrage 
+zoneMdp.addEventListener("input", mettreAJour);
+mettreAJour();
